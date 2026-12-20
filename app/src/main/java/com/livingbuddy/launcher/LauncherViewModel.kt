@@ -58,7 +58,7 @@ class LauncherViewModel private constructor(app: Application) {
         errorTrace = "Buddy engine error (buddies turned off)\n" + CrashGuard.stack(e)
     }
 
-    fun setHomeVisible(v: Boolean) { homeVisible = v }
+    fun updateHomeVisible(v: Boolean) { homeVisible = v }
 
     fun chat(buddyId: String, text: String) {
         val b = world.find(buddyId) ?: return
@@ -110,3 +110,4 @@ class LauncherViewModel private constructor(app: Application) {
     fun clearMemory() { scope.launch { dao.clearMemory() } }
     fun clearChats() { scope.launch { dao.clearChats() } }
 }
+

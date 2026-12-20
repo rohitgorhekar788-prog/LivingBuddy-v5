@@ -19,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
 
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -35,7 +35,8 @@ jobs:
 
       - name: Show errors (only if the build failed)
         if: failure()
-        run: grep -E "^e: |error:|FAILED|What went wrong" -A3 build.log | head -80
+        run: |
+          grep -E "^e: |error:|FAILED|What went wrong" -A3 build.log | head -80
 
       - name: Keep the full build log
         if: always()
