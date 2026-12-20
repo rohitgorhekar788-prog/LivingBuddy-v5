@@ -351,7 +351,7 @@ class BuddyService : Service() {
         applySize(w, h)
         val world = vm.world
         world.plats = emptyMap()
-        vm.setHomeVisible(true)
+        vm.updateHomeVisible(true)
         val ev = makeCompose {
             Canvas(Modifier.fillMaxSize()) {
                 val t = world.tick
@@ -375,7 +375,7 @@ class BuddyService : Service() {
         buddyViews.clear(); buddyLp.clear()
         removeView(hudView); hudView = null
         removeView(menuView); menuView = null
-        vm.setHomeVisible(false)
+        vm.updateHomeVisible(false)
     }
 
     private fun step(dt: Float) {
